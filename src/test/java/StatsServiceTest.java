@@ -40,4 +40,23 @@ public class StatsServiceTest {
         long month = service.averageSales(amount);
         Assertions.assertEquals(expectedSale, month);
     }
+
+    @Test
+    public void belowAverage() {
+        StatsService service = new StatsService();
+        long[] minAmount = {8, 15, 13, 15, 17, 20, 19, 20, 7, 14, 14, 18};
+        int expectedCount = 5;
+        long month = service.belowAverage(minAmount);
+        Assertions.assertEquals(expectedCount, month);
+    }
+
+    @Test
+    public void aboveAverage() {
+        StatsService service = new StatsService();
+        long[] minAmount = {8, 15, 13, 15, 17, 20, 19, 20, 7, 14, 14, 18};
+        int expectedCount = 5;
+        long month = service.belowAverage(minAmount);
+        Assertions.assertEquals(expectedCount, month);
+    }
 }
+

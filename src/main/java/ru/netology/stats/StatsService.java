@@ -32,9 +32,65 @@ public class StatsService {
     public long averageSales(long[] sales) {
         long amount = 0;
         for (long i : sales) {
-            amount += i ;
+            amount += i;
         }
-        return amount/12;
+        return amount / 12;
     }
+
+    public int belowAverage(long[] sales) {
+        if (sales.length == 0) {
+            throw new IllegalArgumentException();
+        }
+        double average = countMonthsBelowAverage(sales);
+        int count = 0;
+        for (long sale : sales) {
+            if (sale < average) { // проверяем на меньше среднего
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private double countMonthsBelowAverage(long[] sales) {
+        return (double) salesAboveAverage(sales) / sales.length;
+    }
+
+    private long salesAboveAverage(long[] sales) {
+        long sum = 0;
+        for (long sale : sales) {
+            sum += sale;
+        }
+        return sum;
+    }
+
+    public int aboveAverage(long[] sales) {
+        if (sales.length == 0) {
+            throw new IllegalArgumentException();
+        }
+        double average = calculateAverage(sales);
+        int count = 0;
+        for (long sale : sales) {
+            if (sale > average) { // проверяем на ,больше среднего
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private double calculateAverage(long[] sales) {
+        return (double) salesBelowAverage(sales) / sales.length;
+    }
+
+    private long salesBelowAverage(long[] sales) {
+        long sum = 0;
+        for (long sale : sales) {
+            sum += sale;
+        }
+        return sum;
+    }
+
+
 }
+
+
 

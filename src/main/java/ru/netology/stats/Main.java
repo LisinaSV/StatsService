@@ -1,4 +1,5 @@
 package ru.netology.stats;
+
 import java.util.Arrays;
 
 public class Main {
@@ -10,6 +11,6 @@ public class Main {
 
         System.out.println(Arrays.toString(sales));
 
-        }
     }
+}
 
